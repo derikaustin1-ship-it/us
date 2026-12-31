@@ -1,0 +1,6 @@
+ILLUSTRATIONS ASSETS — Gayathri & Derik 2026 Recap
+==================================================
+
+All visual illustrations (vinyl record, tonearm, 3D camera icon, cassette tape, glowing envelope, wax seal, retro red digital camera, ribbon bow, pixel-art hearts, and cute chibi characters) are built directly with crisp inline SVG & CSS so the website loads fast with zero broken images!
+
+If you ever want to replace any illustration with custom PNG/SVG artwork, place your files here and link them in index.html or style.css.

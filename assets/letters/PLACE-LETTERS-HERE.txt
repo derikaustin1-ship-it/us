@@ -1,0 +1,9 @@
+LETTER ASSETS — Gayathri & Derik 2026 Recap
+===========================================
+
+You can put your personal love letter text in:
+  letter.txt
+
+When hosted on a web server (like localhost, GitHub Pages, Netlify, or Vercel), the website will automatically load letter.txt into the "Words I meant to say" envelope letter card!
+
+You can also edit the fallback letter text directly in CONFIG.letter.body inside script.js (which works even when opening index.html directly via file://).

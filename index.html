@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#3a070f">
+  <title>Our 2026 Recap — Gayathri &amp; Derik</title>
+
+  <!-- Editorial Serif + Handwritten Script Fonts (with graceful local fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Hidden Audio Elements -->
+  <audio id="bg-audio" preload="auto" loop></audio>
+  <audio id="song-audio" preload="metadata"></audio>
+
+  <!-- Full-page deep burgundy stage -->
+  <main class="stage" id="stage">
+    <!-- Subtle ambient light pools behind phone frame -->
+    <div class="stage-glow" aria-hidden="true"></div>
+
+    <!-- Centered tall mobile-phone experience -->
+    <div class="phone-shell" role="region" aria-label="Our 2026 Recap interactive story">
+      <div class="phone-bezel">
+        <div class="phone-screen" id="phone-screen">
+
+          <!-- Subtle decorative diamond sparkles across interior screens -->
+          <div class="sparkles-layer" aria-hidden="true">
+            <svg class="sparkle s1" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" stroke="currentColor" stroke-width="1.3"/></svg>
+            <svg class="sparkle s2" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" stroke="currentColor" stroke-width="1.3"/></svg>
+            <svg class="sparkle s3" viewBox="0 0 24 24" fill="none"><path d="M12 3L13.8 10.2L21 12L13.8 13.8L12 21L10.2 13.8L3 12L10.2 10.2L12 3Z" stroke="currentColor" stroke-width="1.2"/></svg>
+            <svg class="sparkle s4" viewBox="0 0 24 24" fill="none"><path d="M12 3L13.8 10.2L21 12L13.8 13.8L12 21L10.2 13.8L3 12L10.2 10.2L12 3Z" stroke="currentColor" stroke-width="1.2"/></svg>
+          </div>
+
+          <!-- Top-left minimal circular back control (shown on sub-screens for extra quick back nav) -->
+          <button type="button" class="top-back-btn" id="top-back-btn" aria-label="Go back" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5"></path>
+              <path d="M11 18l-6-6 6-6"></path>
+            </svg>
+          </button>
+
+          <!-- Subtle top-center dot progress indicator (shown inside sub-flow) -->
+          <div class="progress-dots" id="progress-dots" aria-label="Story progress" hidden>
+            <span class="p-dot" data-dot="hub"></span>
+            <span class="p-dot" data-dot="memories"></span>
+            <span class="p-dot" data-dot="song"></span>
+            <span class="p-dot" data-dot="letter"></span>
+            <span class="p-dot" data-dot="camera"></span>
+            <span class="p-dot" data-dot="gifts"></span>
+            <span class="p-dot" data-dot="wish"></span>
+            <span class="p-dot" data-dot="finale"></span>
+          </div>
+
+          <!-- ============================================================
+               SCREEN 1 — VINYL RECORD INTRO
+               ============================================================ -->
+          <section class="screen screen-intro is-active" id="screen-intro" data-screen="intro" aria-label="Our 2026 Recap Intro">
+            <!-- Diagonal sepia film strip decoration behind bottom-right -->
+            <div class="film-strip" aria-hidden="true">
+              <div class="film-edge left"></div>
+              <div class="film-frames">
+                <span class="film-frame"></span>
+                <span class="film-frame"></span>
+                <span class="film-frame"></span>
+                <span class="film-frame"></span>
+              </div>
+              <div class="film-edge right"></div>
+            </div>
+
+            <div class="intro-content">
+              <div class="vinyl-stage">
+                <!-- Upper curved text -->
+                <svg class="arc-text arc-top" viewBox="0 0 360 150" aria-hidden="true">
+                  <defs>
+                    <path id="arcTopPath" d="M 38 136 A 145 145 0 0 1 322 136" fill="none"></path>
+                  </defs>
+                  <text>
+                    <textPath href="#arcTopPath" startOffset="50%" text-anchor="middle" id="intro-arc-top">our 2026 recap</textPath>
+                  </text>
+                </svg>
+
+                <!-- Glossy Spinning Vinyl Record -->
+                <div class="vinyl-assembly" id="intro-vinyl-assembly">
+                  <div class="vinyl-disc is-spinning" id="intro-vinyl">
+                    <div class="vinyl-grooves"></div>
+                    <div class="vinyl-sheen"></div>
+                    <div class="vinyl-label">
+                      <div class="vinyl-label-ring"></div>
+                      <span class="label-name" id="label-from">Derik</span>
+                      <span class="label-amp">&amp;</span>
+                      <span class="label-name" id="label-to">Gayathri</span>
+                      <span class="vinyl-spindle"></span>
+                    </div>
+                  </div>
+
+                  <!-- Silver metallic tonearm -->
+                  <svg class="tonearm" viewBox="0 0 110 220" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#8b8886"/>
+                        <stop offset="40%" stop-color="#f5f3ef"/>
+                        <stop offset="70%" stop-color="#b4b0ad"/>
+                        <stop offset="100%" stop-color="#5e5b59"/>
+                      </linearGradient>
+                      <radialGradient id="pivotGrad" cx="45%" cy="38%" r="60%">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="52%" stop-color="#cfcbc7"/>
+                        <stop offset="85%" stop-color="#6b6764"/>
+                        <stop offset="100%" stop-color="#3c3937"/>
+                      </radialGradient>
+                    </defs>
+                    <!-- Pivot base -->
+                    <circle cx="74" cy="34" r="22" fill="rgba(0,0,0,0.45)" transform="translate(2,5)"/>
+                    <circle cx="74" cy="34" r="20" fill="url(#pivotGrad)"/>
+                    <circle cx="74" cy="34" r="11" fill="#4f4c49"/>
+                    <circle cx="74" cy="34" r="6" fill="url(#pivotGrad)"/>
+                    <!-- Arm shadow -->
+                    <path d="M74 34 L72 138 L58 175" stroke="rgba(0,0,0,0.4)" stroke-width="8" stroke-linecap="round" fill="none" transform="translate(3,5)"/>
+                    <!-- Main metallic arm -->
+                    <path d="M74 34 L72 138 L58 174" stroke="url(#metalGrad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <rect x="68" y="6" width="12" height="16" rx="3" fill="url(#metalGrad)"/>
+                    <!-- Headshell & crimson stylus -->
+                    <g transform="translate(56,174) rotate(22)">
+                      <rect x="-10" y="-4" width="20" height="32" rx="4" fill="#171414" stroke="#7d7a78" stroke-width="1"/>
+                      <rect x="-5" y="12" width="10" height="12" rx="2" fill="#b42434"/>
+                      <circle cx="0" cy="2" r="2" fill="#dad7d4"/>
+                      <path d="M-12 6 L-18 14" stroke="#dcd8d4" stroke-width="2" stroke-linecap="round"/>
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- Lower curved italic tagline -->
+                <svg class="arc-text arc-bottom" viewBox="0 0 360 135" aria-hidden="true">
+                  <defs>
+                    <path id="arcBottomPath" d="M 30 14 A 150 150 0 0 0 330 14" fill="none"></path>
+                  </defs>
+                  <text>
+                    <textPath href="#arcBottomPath" startOffset="50%" text-anchor="middle" id="intro-arc-bottom">these memories make me smile</textPath>
+                  </text>
+                </svg>
+              </div>
+
+              <button type="button" class="cream-cta-btn" id="btn-start">
+                <span>Start our recap</span>
+                <span class="cta-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               SCREEN 2 — PICK A SURPRISE HUB
+               ============================================================ -->
+          <section class="screen screen-hub" id="screen-hub" data-screen="hub" aria-label="Pick a surprise">
+            <div class="hub-inner">
+              <p class="eyebrow">THREE THINGS FROM OUR YEAR</p>
+              <h1 class="heading-serif">Pick a <em>surprise</em></h1>
+
+              <div class="surprise-row" role="list">
+                <!-- Option 1: The Memories (Red 3D Camera) -->
+                <button type="button" class="surprise-item" id="pick-memories" data-target="memories" role="listitem">
+                  <span class="surprise-icon-wrap icon-camera-glow">
+                    <svg class="surprise-svg" viewBox="0 0 110 92" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="camBody" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stop-color="#f36c7e"/>
+                          <stop offset="55%" stop-color="#c9364a"/>
+                          <stop offset="100%" stop-color="#8b1929"/>
+                        </linearGradient>
+                        <linearGradient id="camTop" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stop-color="#ffc1c8"/>
+                          <stop offset="100%" stop-color="#e35669"/>
+                        </linearGradient>
+                        <radialGradient id="lensGlass" cx="35%" cy="30%" r="70%">
+                          <stop offset="0%" stop-color="#5a3946"/>
+                          <stop offset="50%" stop-color="#210d14"/>
+                          <stop offset="100%" stop-color="#0d0508"/>
+                        </radialGradient>
+                      </defs>
+                      <!-- Shutter button -->
+                      <rect x="24" y="8" width="16" height="8" rx="3" fill="#ffccd2"/>
+                      <!-- Viewfinder hump -->
+                      <path d="M36 16 Q38 8 44 8 H66 Q72 8 74 16 Z" fill="url(#camTop)"/>
+                      <!-- Main rounded body -->
+                      <rect x="10" y="16" width="90" height="66" rx="20" fill="url(#camBody)"/>
+                      <!-- Top gloss highlight -->
+                      <rect x="18" y="20" width="74" height="12" rx="6" fill="rgba(255,255,255,0.28)"/>
+                      <!-- Flash dot -->
+                      <rect x="74" y="27" width="14" height="9" rx="4.5" fill="#ffe6e9"/>
+                      <!-- Lens rings -->
+                      <circle cx="55" cy="51" r="22" fill="#f7cfd4"/>
+                      <circle cx="55" cy="51" r="18" fill="#a82436"/>
+                      <circle cx="55" cy="51" r="14" fill="url(#lensGlass)"/>
+                      <circle cx="50" cy="46" r="4" fill="rgba(255,255,255,0.65)"/>
+                      <circle cx="60" cy="56" r="2" fill="rgba(255,190,205,0.45)"/>
+                    </svg>
+                  </span>
+                  <span class="surprise-label">
+                    <span class="s-num">1</span> the<br>memories
+                  </span>
+                  <span class="opened-badge" hidden>✓ opened</span>
+                </button>
+
+                <!-- Option 2: Our Song (Cream/Coral Cassette Tape) -->
+                <button type="button" class="surprise-item" id="pick-song" data-target="song" role="listitem">
+                  <span class="surprise-icon-wrap icon-cassette-glow">
+                    <svg class="surprise-svg" viewBox="0 0 116 86" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="cassBody" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stop-color="#f7dfd8"/>
+                          <stop offset="65%" stop-color="#deb1aa"/>
+                          <stop offset="100%" stop-color="#b97b77"/>
+                        </linearGradient>
+                        <linearGradient id="cassBand" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stop-color="#b85a62"/>
+                          <stop offset="100%" stop-color="#84313b"/>
+                        </linearGradient>
+                      </defs>
+                      <!-- Main cassette casing -->
+                      <rect x="8" y="10" width="100" height="66" rx="12" fill="url(#cassBody)"/>
+                      <!-- Top gloss -->
+                      <rect x="14" y="14" width="88" height="8" rx="4" fill="rgba(255,255,255,0.45)"/>
+                      <!-- Label area -->
+                      <rect x="16" y="21" width="84" height="34" rx="5" fill="#d99a94"/>
+                      <rect x="16" y="21" width="84" height="9" rx="4" fill="url(#cassBand)"/>
+                      <!-- Tape window -->
+                      <rect x="24" y="34" width="68" height="17" rx="8.5" fill="#3a161c"/>
+                      <!-- Left reel -->
+                      <circle cx="40" cy="42.5" r="7" fill="#5e2a31"/>
+                      <circle cx="40" cy="42.5" r="4" fill="#f7dfd8"/>
+                      <circle cx="40" cy="42.5" r="1.6" fill="#3a161c"/>
+                      <!-- Right reel -->
+                      <circle cx="76" cy="42.5" r="7" fill="#5e2a31"/>
+                      <circle cx="76" cy="42.5" r="4" fill="#f7dfd8"/>
+                      <circle cx="76" cy="42.5" r="1.6" fill="#3a161c"/>
+                      <!-- Bottom trapezoid -->
+                      <path d="M22 76 L28 62 H88 L94 76 Z" fill="#9c5a5c"/>
+                      <circle cx="38" cy="69" r="2.6" fill="#3a161c"/>
+                      <circle cx="58" cy="69" r="2.1" fill="#3a161c"/>
+                      <circle cx="78" cy="69" r="2.6" fill="#3a161c"/>
+                    </svg>
+                  </span>
+                  <span class="surprise-label">
+                    <span class="s-num">2</span> our song
+                  </span>
+                  <span class="opened-badge" hidden>✓ opened</span>
+                </button>
+
+                <!-- Option 3: A Message For You (Glowing Cream/Blush Envelope) -->
+                <button type="button" class="surprise-item" id="pick-letter" data-target="letter" role="listitem">
+                  <span class="surprise-icon-wrap icon-envelope-glow">
+                    <svg class="surprise-svg" viewBox="0 0 112 88" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="envIconBody" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stop-color="#fff4ec"/>
+                          <stop offset="65%" stop-color="#f2cfd0"/>
+                          <stop offset="100%" stop-color="#d5949b"/>
+                        </linearGradient>
+                        <linearGradient id="envIconFlap" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stop-color="#ffe7e3"/>
+                          <stop offset="100%" stop-color="#e2adb0"/>
+                        </linearGradient>
+                      </defs>
+                      <!-- Back peeking letter lip -->
+                      <rect x="20" y="9" width="72" height="22" rx="6" fill="#fffaf5" opacity="0.9"/>
+                      <!-- Main envelope body -->
+                      <rect x="10" y="20" width="92" height="56" rx="11" fill="url(#envIconBody)"/>
+                      <!-- Bottom side fold lines -->
+                      <path d="M13 73 L56 44 L99 73" stroke="rgba(165,65,80,0.18)" stroke-width="2" fill="none"/>
+                      <!-- Top triangular flap -->
+                      <path d="M13 24 L56 54 L99 24 Q96 20 91 20 H21 Q16 20 13 24 Z" fill="url(#envIconFlap)"/>
+                      <!-- Glowing red heart seal -->
+                      <path d="M56 57.5 C56 57.5 47.5 51.8 47.5 46.8 C47.5 44 49.7 42 52.3 42 C54 42 55.3 43 56 44.3 C56.7 43 58 42 59.7 42 C62.3 42 64.5 44 64.5 46.8 C64.5 51.8 56 57.5 56 57.5 Z" fill="#cb2b3e"/>
+                    </svg>
+                  </span>
+                  <span class="surprise-label">
+                    <span class="s-num">3</span> a message<br>for you
+                  </span>
+                  <span class="opened-badge" hidden>✓ opened</span>
+                </button>
+              </div>
+
+              <p class="opened-counter" id="opened-counter">0 of 3 opened</p>
+
+              <!-- Appears subtly if user revisits hub after opening all 3 -->
+              <button type="button" class="cream-mini-btn" id="btn-see-gifts" hidden>
+                Open your final wish →
+              </button>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               SCREEN 3 — OUR MOST PRECIOUS MOMENTS (POLAROID COLLAGE)
+               ============================================================ -->
+          <section class="screen screen-memories" id="screen-memories" data-screen="memories" aria-label="Our most precious moments">
+            <div class="sub-header">
+              <p class="eyebrow">THE MEMORIES · 2026</p>
+              <h1 class="heading-serif">Our most<br><em>precious</em> moments</h1>
+            </div>
+
+            <div class="polaroid-collage" id="polaroid-collage">
+              <!-- Populated cleanly from CONFIG.photos in script.js -->
+            </div>
+
+            <p class="tap-hint">
+              <span aria-hidden="true">👆</span> Tap any photo to see it up close
+            </p>
+
+            <!-- Screen footer nav -->
+            <div class="sub-footer-nav">
+              <button type="button" class="nav-circle-back" data-action="back-hub" aria-label="Back to surprises">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5"></path>
+                  <path d="M11 18l-6-6 6-6"></path>
+                </svg>
+              </button>
+              <button type="button" class="nav-pill-btn" data-action="back-hub">
+                <span>Back to surprises ✓</span>
+              </button>
+            </div>
+
+            <!-- Tap-to-Zoom Polaroid Lightbox -->
+            <div class="polaroid-lightbox" id="polaroid-lightbox" hidden role="dialog" aria-modal="true" aria-label="Zoomed memory photograph">
+              <div class="lightbox-card" id="lightbox-card">
+                <div class="lightbox-photo-frame" id="lightbox-photo-frame"></div>
+                <div class="polaroid-heart-mark" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none"><path d="M10 17s-6.5-4.1-6.5-8.7C3.5 6.1 5.2 4.5 7.2 4.5c1.2 0 2.3.6 2.8 1.6.5-1 1.6-1.6 2.8-1.6 2 0 3.7 1.6 3.7 3.8C16.5 12.9 10 17 10 17Z" stroke="#9e2030" stroke-width="1.6"/></svg>
+                </div>
+              </div>
+              <div class="lightbox-meta">
+                <span class="lightbox-no" id="lightbox-no">No. 1</span>
+                <p class="lightbox-caption" id="lightbox-caption"></p>
+                <span class="lightbox-dismiss">tap to put it back</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               SCREEN 4 — OUR SONG OF 2026
+               ============================================================ -->
+          <section class="screen screen-song" id="screen-song" data-screen="song" aria-label="Our song of 2026">
+            <div class="sub-header">
+              <p class="eyebrow">OUR SONG · 2026</p>
+              <h1 class="heading-serif">Our song of <em>2026</em></h1>
+              <p class="sub-italic">The one we played the most this year</p>
+            </div>
+
+            <div class="song-stage">
+              <!-- Peeking vinyl record rotating behind right edge of card -->
+              <div class="song-peeking-vinyl" id="song-vinyl" aria-hidden="true">
+                <div class="peeking-disc">
+                  <div class="peeking-grooves"></div>
+                  <div class="peeking-label"></div>
+                </div>
+              </div>
+
+              <!-- Translucent crimson music card -->
+              <div class="song-card">
+                <div class="song-media-box" id="song-media-box">
+                  <!-- Dreamy default cover + optional user image -->
+                  <div class="song-cover" id="song-cover">
+                    <div class="cover-clouds" aria-hidden="true"></div>
+                    <span class="cover-title-art" id="song-cover-art">Lover</span>
+                    <span class="cover-badge-art" id="song-cover-badge">OUR 2026 SOUNDTRACK</span>
+                  </div>
+                  <!-- Optional YouTube iframe injected ONLY on click if youtubeId configured -->
+                  <div class="song-embed-wrap" id="song-embed-wrap" hidden></div>
+
+                  <button type="button" class="song-play-overlay" id="song-play-btn" aria-label="Play our song">
+                    <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5.5v13l10.5-6.5L8 5.5z"/>
+                    </svg>
+                    <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+                      <rect x="7" y="5" width="4" height="14" rx="1"/>
+                      <rect x="13" y="5" width="4" height="14" rx="1"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="song-embed-close" id="song-embed-close" aria-label="Close video player" hidden>×</button>
+                </div>
+
+                <div class="song-progress-bar" id="song-progress-bar" aria-hidden="true">
+                  <div class="song-progress-fill" id="song-progress-fill"></div>
+                </div>
+
+                <div class="song-meta-row">
+                  <div class="song-meta-text">
+                    <h2 class="song-title" id="song-title">Lover</h2>
+                    <p class="song-artist" id="song-artist">Taylor Swift ft. Shawn Mendes</p>
+                  </div>
+                  <button type="button" class="song-like-btn" id="song-like-btn" aria-pressed="false" aria-label="Like this song">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                      <path d="M12 20.5s-7.5-4.7-7.5-10a4.5 4.5 0 0 1 7.5-3.3 4.5 4.5 0 0 1 7.5 3.3c0 5.3-7.5 10-7.5 10Z"/>
+                    </svg>
+                  </button>
+                </div>
+                <p class="song-status-note" id="song-status-note" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="sub-footer-nav">
+              <button type="button" class="nav-circle-back" data-action="back-hub" aria-label="Back to surprises">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5"></path>
+                  <path d="M11 18l-6-6 6-6"></path>
+                </svg>
+              </button>
+              <button type="button" class="nav-pill-btn" data-action="back-hub">
+                <span>Back to surprises ✓</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               SCREEN 5 — WORDS I MEANT TO SAY (ENVELOPE & TYPEWRITER LETTER)
+               ============================================================ -->
+          <section class="screen screen-letter" id="screen-letter" data-screen="letter" aria-label="Words I meant to say">
+            <div class="paper-texture" aria-hidden="true"></div>
+            <div class="sub-header">
+              <p class="eyebrow">A MESSAGE FOR YOU · IN WORDS</p>
+              <h1 class="heading-serif">Words I <em>meant</em> to say</h1>
+            </div>
+
+            <div class="envelope-stage">
+              <div class="envelope-shell" id="envelope-shell" role="button" tabindex="0" aria-label="Tap to open envelope and read the letter">
+                <!-- Back inside pocket -->
+                <div class="env-back"></div>
+
+                <!-- Rising Cream Letter Card -->
+                <article class="letter-card" id="letter-card" aria-live="polite">
+                  <div class="letter-card-head">
+                    <h2 class="letter-title">From the Heart</h2>
+                    <div class="letter-to-from">
+                      <span id="letter-to">TO: GAYATHRI</span>
+                      <span id="letter-from">FROM: DERIK</span>
+                    </div>
+                  </div>
+                  <div class="letter-divider"></div>
+                  <div class="letter-body-scroll" id="letter-body-scroll">
+                    <p class="letter-body-text" id="letter-body-text"></p><span class="type-cursor" id="type-cursor" aria-hidden="true">|</span>
+                  </div>
+                  <span class="letter-corner-seal" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7-4.4-7-9.2A4.2 4.2 0 0 1 12 7.5a4.2 4.2 0 0 1 7 3.3C19 15.6 12 20 12 20Z"/></svg>
+                  </span>
+                </article>
+
+                <!-- Front cream envelope lower body -->
+                <div class="env-front">
+                  <div class="env-fold-left"></div>
+                  <div class="env-fold-right"></div>
+                  <div class="env-fold-bottom"></div>
+                </div>
+
+                <!-- Hinged Top Flap with Crimson "D" Monogram -->
+                <div class="env-flap" id="env-flap">
+                  <div class="env-flap-face">
+                    <span class="env-monogram" id="env-monogram">D</span>
+                  </div>
+                </div>
+
+                <!-- Embossed Deep Red Rose Wax Seal -->
+                <button type="button" class="wax-seal-btn" id="wax-seal-btn" aria-label="Break wax seal to open letter">
+                  <svg viewBox="0 0 80 80" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="waxGrad" cx="38%" cy="32%" r="65%">
+                        <stop offset="0%" stop-color="#d82f42"/>
+                        <stop offset="55%" stop-color="#a11625"/>
+                        <stop offset="100%" stop-color="#5d0812"/>
+                      </radialGradient>
+                    </defs>
+                    <!-- Irregular scalloped wax rim -->
+                    <path d="M40 5 C48 4, 57 9, 63 14 C69 19, 75 28, 75 39 C75 49, 71 58, 64 65 C57 71, 49 76, 39 75 C28 74, 18 70, 12 61 C6 52, 4 42, 7 31 C10 21, 18 12, 28 8 C32 6, 36 5, 40 5 Z" fill="url(#waxGrad)"/>
+                    <circle cx="40" cy="40" r="24" fill="none" stroke="rgba(255,180,190,0.28)" stroke-width="2"/>
+                    <circle cx="40" cy="40" r="21" fill="rgba(75,6,14,0.32)"/>
+                    <!-- Embossed rose petals -->
+                    <g fill="none" stroke="#e45c6a" stroke-width="1.8" stroke-linecap="round" opacity="0.88">
+                      <path d="M40 31 C45 31, 46 37, 41 40 C37 42, 34 38, 36 34 C38 30, 46 28, 49 35 C52 42, 46 49, 39 49 C31 49, 27 42, 30 34 C32 27, 41 24, 48 27"/>
+                      <path d="M40 49 V58"/>
+                      <path d="M40 54 C44 52, 47 53, 48 56"/>
+                      <path d="M40 55 C36 53, 33 54, 32 57"/>
+                    </g>
+                    <!-- Specular highlight -->
+                    <ellipse cx="29" cy="24" rx="8" ry="3.5" transform="rotate(-32 29 24)" fill="rgba(255,215,220,0.25)"/>
+                  </svg>
+                </button>
+              </div>
+              <p class="env-tap-hint" id="env-tap-hint">Tap the envelope to open</p>
+            </div>
+
+            <div class="sub-footer-nav">
+              <button type="button" class="nav-circle-back" data-action="back-hub" aria-label="Back to surprises">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5"></path>
+                  <path d="M11 18l-6-6 6-6"></path>
+                </svg>
+              </button>
+              <button type="button" class="nav-pill-btn" id="btn-letter-next">
+                <span>Next</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               SCREEN 6 — MOMENTS I NEVER WANT TO FORGET (RETRO RED CAMERA)
+               ============================================================ -->
+          <section class="screen screen-camera" id="screen-camera" data-screen="camera" aria-label="Moments I never want to forget">
+            <div class="sub-header">
+              <p class="eyebrow">A MESSAGE FOR YOU · IN PHOTOS</p>
+              <h1 class="heading-serif">Moments I never<br>want to <em>forget</em></h1>
+            </div>
+
+            <div class="camera-stage">
+              <div class="retro-camera" id="retro-camera">
+                <!-- Cute cream ribbon bow perched on top-left corner -->
+                <svg class="cam-bow" viewBox="0 0 70 50" aria-hidden="true">
+                  <g transform="rotate(-24 35 25)">
+                    <path d="M35 25 C22 10, 8 13, 11 26 C14 36, 26 32, 35 25 Z" fill="#f7ebd8" stroke="#cbb29d" stroke-width="1.4"/>
+                    <path d="M35 25 C48 10, 62 13, 59 26 C56 36, 44 32, 35 25 Z" fill="#f7ebd8" stroke="#cbb29d" stroke-width="1.4"/>
+                    <path d="M31 28 L22 44 L29 41 L34 31 Z" fill="#edd9c2" stroke="#cbb29d" stroke-width="1.1"/>
+                    <path d="M39 28 L48 44 L41 41 L36 31 Z" fill="#edd9c2" stroke="#cbb29d" stroke-width="1.1"/>
+                    <circle cx="35" cy="25" r="5" fill="#fff7ec" stroke="#cbb29d" stroke-width="1.3"/>
+                  </g>
+                </svg>
+
+                <!-- Tiny floating silver heart left of camera -->
+                <svg class="cam-side-heart" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 20s-7.5-4.7-7.5-10A4.5 4.5 0 0 1 12 6.8a4.5 4.5 0 0 1 7.5 3.2C19.5 15.3 12 20 12 20Z" fill="#e5d9db"/>
+                </svg>
+
+                <!-- Top hardware buttons -->
+                <div class="cam-top-rail" aria-hidden="true">
+                  <span class="cam-shutter-bump"></span>
+                  <span class="cam-flash-bump"></span>
+                  <span class="cam-led" id="cam-led"></span>
+                </div>
+
+                <!-- Main camera casing -->
+                <div class="cam-body">
+                  <!-- Dark LCD Viewfinder -->
+                  <button type="button" class="cam-lcd" id="cam-lcd" aria-label="Advance camera photo roll">
+                    <div class="lcd-glare" aria-hidden="true"></div>
+                    <div class="lcd-content" id="lcd-content">
+                      <!-- Rendered dynamically by script.js -->
+                    </div>
+                  </button>
+
+                  <!-- Right hardware control panel -->
+                  <div class="cam-controls">
+                    <button type="button" class="cam-pill-btn" id="cam-wt-btn" title="Zoom toggle">W/T</button>
+
+                    <div class="cam-dpad" role="group" aria-label="Camera navigation pad">
+                      <button type="button" class="dpad-dir dpad-up" data-cam="prev" aria-label="Previous photo">▲</button>
+                      <button type="button" class="dpad-dir dpad-down" data-cam="next" aria-label="Next photo">▼</button>
+                      <button type="button" class="dpad-dir dpad-left" data-cam="prev" aria-label="Previous photo">◀</button>
+                      <button type="button" class="dpad-dir dpad-right" data-cam="next" aria-label="Next photo">▶</button>
+                      <button type="button" class="dpad-ok" data-cam="next" aria-label="Next frame">OK</button>
+                    </div>
+
+                    <button type="button" class="cam-pill-btn" id="cam-menu-btn" title="Restart roll">MENU</button>
+                  </div>
+                </div>
+              </div>
+
+              <p class="cam-hint" id="cam-hint">Tap the screen or OK to flip through our roll</p>
+            </div>
+
+            <div class="sub-footer-nav">
+              <button type="button" class="nav-circle-back" data-action="back-hub" aria-label="Back to surprises">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5"></path>
+                  <path d="M11 18l-6-6 6-6"></path>
+                </svg>
+              </button>
+              <button type="button" class="nav-pill-btn" data-action="back-hub">
+                <span>Back to surprises ✓</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               SCREEN 7 — YOU OPENED EVERY GIFT (FILLING PIXEL HEART)
+               ============================================================ -->
+          <section class="screen screen-gifts" id="screen-gifts" data-screen="gifts" aria-label="You opened every gift">
+            <div class="gifts-inner">
+              <p class="eyebrow">ALL THREE OPENED</p>
+              <h1 class="heading-serif">You opened<br>every <em>gift</em></h1>
+
+              <div class="mini-opened-row" aria-hidden="true">
+                <div class="mini-opened-item">
+                  <svg viewBox="0 0 110 92"><rect x="24" y="8" width="16" height="8" rx="3" fill="#ffccd2"/><path d="M36 16 Q38 8 44 8 H66 Q72 8 74 16 Z" fill="#f36c7e"/><rect x="10" y="16" width="90" height="66" rx="20" fill="#c9364a"/><rect x="74" y="27" width="14" height="9" rx="4.5" fill="#ffe6e9"/><circle cx="55" cy="51" r="22" fill="#f7cfd4"/><circle cx="55" cy="51" r="14" fill="#210d14"/></svg>
+                  <span>1 the memories</span>
+                  <small>✓ opened</small>
+                </div>
+                <div class="mini-opened-item">
+                  <svg viewBox="0 0 116 86"><rect x="8" y="10" width="100" height="66" rx="12" fill="#deb1aa"/><rect x="24" y="34" width="68" height="17" rx="8.5" fill="#3a161c"/><circle cx="40" cy="42.5" r="5" fill="#f7dfd8"/><circle cx="76" cy="42.5" r="5" fill="#f7dfd8"/></svg>
+                  <span>2 our song</span>
+                  <small>✓ opened</small>
+                </div>
+                <div class="mini-opened-item">
+                  <svg viewBox="0 0 112 88"><rect x="10" y="20" width="92" height="56" rx="11" fill="#f2cfd0"/><path d="M13 24 L56 54 L99 24" stroke="#d5949b" stroke-width="2" fill="none"/><path d="M56 57.5 C56 57.5 47.5 51.8 47.5 46.8 C47.5 44 49.7 42 52.3 42 C54 42 55.3 43 56 44.3 C56.7 43 58 42 59.7 42 C62.3 42 64.5 44 64.5 46.8 C64.5 51.8 56 57.5 56 57.5 Z" fill="#cb2b3e"/></svg>
+                  <span>3 a message<br>for you</span>
+                  <small>✓ opened</small>
+                </div>
+              </div>
+
+              <!-- Crisp SVG Pixel-Art Filling Heart -->
+              <button type="button" class="pixel-heart-btn" id="gifts-heart-btn" aria-label="Continue to my wish">
+                <svg class="pixel-heart-svg" id="filling-pixel-heart" viewBox="0 0 13 11" shape-rendering="crispEdges" aria-hidden="true">
+                  <!-- Generated precisely by script.js -->
+                </svg>
+              </button>
+              <p class="full-love-label" id="full-love-label">full of love</p>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               SCREEN 8 — I MADE A WISH (GLOWING PIXEL HEART)
+               ============================================================ -->
+          <section class="screen screen-wish" id="screen-wish" data-screen="wish" aria-label="I made a wish">
+            <div class="wish-inner">
+              <p class="eyebrow">OUR 2026</p>
+              <h1 class="heading-serif">I made a <em>wish</em></h1>
+              <p class="sub-italic">Three wishes for our 2027</p>
+
+              <div class="wish-heart-wrap">
+                <div class="wish-halo" id="wish-halo" aria-hidden="true"></div>
+                <button type="button" class="wish-heart-btn" id="wish-heart-btn" aria-label="Hold or tap the heart to open my wishes for 2027">
+                  <svg class="pixel-heart-svg glowing" id="wish-pixel-heart" viewBox="0 0 13 11" shape-rendering="crispEdges" aria-hidden="true">
+                    <!-- Generated precisely by script.js -->
+                  </svg>
+                </button>
+              </div>
+
+              <p class="wish-prompt" id="wish-prompt">Let go to open them</p>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               SCREEN 9 — HERE'S TO 2027 (CUTE CHARACTER WISH CARDS)
+               ============================================================ -->
+          <section class="screen screen-finale" id="screen-finale" data-screen="finale" aria-label="Here's to 2027">
+            <div class="finale-inner">
+              <div class="finale-header">
+                <h1 class="heading-serif finale-title">Here's to <em>2027</em></h1>
+                <p class="sub-italic">My wishes for us</p>
+              </div>
+
+              <div class="wish-cards-grid">
+                <!-- Wish Card 1 (Top-left) -->
+                <div class="chibi-card-unit unit-1">
+                  <svg class="chibi-svg" viewBox="0 0 140 86" aria-hidden="true">
+                    <!-- Head -->
+                    <ellipse cx="70" cy="52" rx="46" ry="38" fill="#ffeae8"/>
+                    <ellipse cx="70" cy="40" rx="34" ry="20" fill="rgba(255,255,255,0.45)"/>
+                    <!-- Soft rosy cheeks -->
+                    <ellipse cx="42" cy="58" rx="9" ry="5" fill="#f7b2bc" opacity="0.7"/>
+                    <ellipse cx="98" cy="58" rx="9" ry="5" fill="#f7b2bc" opacity="0.7"/>
+                    <!-- Cute red hair bow -->
+                    <g transform="translate(70,15)">
+                      <path d="M0 0 C-14 -12, -26 -4, -18 5 C-12 11, -3 6, 0 0 Z" fill="#cb2639"/>
+                      <path d="M0 0 C14 -12, 26 -4, 18 5 C12 11, 3 6, 0 0 Z" fill="#cb2639"/>
+                      <path d="M-4 3 L-11 16 L-5 13 L-1 4 Z" fill="#a81d2d"/>
+                      <path d="M4 3 L11 16 L5 13 L1 4 Z" fill="#a81d2d"/>
+                      <circle cx="0" cy="0" r="4.5" fill="#e23b4e"/>
+                    </g>
+                    <!-- Sparkly dark eyes -->
+                    <ellipse cx="52" cy="46" rx="8.5" ry="11.5" fill="#1b090d"/>
+                    <circle cx="49" cy="42" r="3.4" fill="#fff"/>
+                    <circle cx="55" cy="49" r="1.7" fill="#fff"/>
+                    <ellipse cx="88" cy="46" rx="8.5" ry="11.5" fill="#1b090d"/>
+                    <circle cx="85" cy="42" r="3.4" fill="#fff"/>
+                    <circle cx="91" cy="49" r="1.7" fill="#fff"/>
+                    <!-- Tiny happy mouth -->
+                    <path d="M64 60 Q70 67 76 60 Z" fill="#9c2c3c"/>
+                    <!-- Little gripping paws -->
+                    <ellipse cx="32" cy="80" rx="11" ry="8" fill="#ffe6e4" stroke="#f0c4c2" stroke-width="1"/>
+                    <ellipse cx="108" cy="80" rx="11" ry="8" fill="#ffe6e4" stroke="#f0c4c2" stroke-width="1"/>
+                  </svg>
+                  <div class="wish-speech-card">
+                    <span id="wish-text-1">A lifetime of togetherness!🫂</span>
+                  </div>
+                </div>
+
+                <!-- Wish Card 2 (Top-right) -->
+                <div class="chibi-card-unit unit-2">
+                  <svg class="chibi-svg" viewBox="0 0 140 86" aria-hidden="true">
+                    <ellipse cx="70" cy="52" rx="46" ry="38" fill="#ffeae8"/>
+                    <ellipse cx="70" cy="40" rx="34" ry="20" fill="rgba(255,255,255,0.45)"/>
+                    <ellipse cx="42" cy="58" rx="9" ry="5" fill="#f7b2bc" opacity="0.7"/>
+                    <ellipse cx="98" cy="58" rx="9" ry="5" fill="#f7b2bc" opacity="0.7"/>
+                    <!-- Hair bow -->
+                    <g transform="translate(70,15)">
+                      <path d="M0 0 C-14 -12, -26 -4, -18 5 C-12 11, -3 6, 0 0 Z" fill="#cb2639"/>
+                      <path d="M0 0 C14 -12, 26 -4, 18 5 C12 11, 3 6, 0 0 Z" fill="#cb2639"/>
+                      <path d="M-4 3 L-11 16 L-5 13 L-1 4 Z" fill="#a81d2d"/>
+                      <path d="M4 3 L11 16 L5 13 L1 4 Z" fill="#a81d2d"/>
+                      <circle cx="0" cy="0" r="4.5" fill="#e23b4e"/>
+                    </g>
+                    <!-- Left wide sparkly eye -->
+                    <ellipse cx="52" cy="46" rx="8.5" ry="11.5" fill="#1b090d"/>
+                    <circle cx="49" cy="42" r="3.4" fill="#fff"/>
+                    <circle cx="55" cy="49" r="1.7" fill="#fff"/>
+                    <!-- Right sweet wink -->
+                    <path d="M78 46 Q88 37 97 46" fill="none" stroke="#1b090d" stroke-width="5" stroke-linecap="round"/>
+                    <!-- Cute smile -->
+                    <path d="M64 60 Q70 67 76 60 Z" fill="#9c2c3c"/>
+                    <!-- Paws -->
+                    <ellipse cx="32" cy="80" rx="11" ry="8" fill="#ffe6e4" stroke="#f0c4c2" stroke-width="1"/>
+                    <ellipse cx="108" cy="80" rx="11" ry="8" fill="#ffe6e4" stroke="#f0c4c2" stroke-width="1"/>
+                  </svg>
+                  <div class="wish-speech-card">
+                    <span id="wish-text-2">More love, less fights!🥺</span>
+                  </div>
+                </div>
+
+                <!-- Wish Card 3 (Bottom centered) -->
+                <div class="chibi-card-unit unit-3">
+                  <svg class="chibi-svg" viewBox="0 0 140 86" aria-hidden="true">
+                    <ellipse cx="70" cy="52" rx="46" ry="38" fill="#ffeae8"/>
+                    <ellipse cx="70" cy="40" rx="34" ry="20" fill="rgba(255,255,255,0.45)"/>
+                    <ellipse cx="42" cy="58" rx="9" ry="5" fill="#f7b2bc" opacity="0.7"/>
+                    <ellipse cx="98" cy="58" rx="9" ry="5" fill="#f7b2bc" opacity="0.7"/>
+                    <!-- Hair bow -->
+                    <g transform="translate(70,15)">
+                      <path d="M0 0 C-14 -12, -26 -4, -18 5 C-12 11, -3 6, 0 0 Z" fill="#cb2639"/>
+                      <path d="M0 0 C14 -12, 26 -4, 18 5 C12 11, 3 6, 0 0 Z" fill="#cb2639"/>
+                      <path d="M-4 3 L-11 16 L-5 13 L-1 4 Z" fill="#a81d2d"/>
+                      <path d="M4 3 L11 16 L5 13 L1 4 Z" fill="#a81d2d"/>
+                      <circle cx="0" cy="0" r="4.5" fill="#e23b4e"/>
+                    </g>
+                    <!-- Both joyful closed curved eyes -->
+                    <path d="M42 48 Q52 38 61 48" fill="none" stroke="#1b090d" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M79 48 Q88 38 98 48" fill="none" stroke="#1b090d" stroke-width="5" stroke-linecap="round"/>
+                    <!-- Sweet wide smile -->
+                    <path d="M63 60 Q70 68 77 60" fill="none" stroke="#9c2c3c" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Paws -->
+                    <ellipse cx="32" cy="80" rx="11" ry="8" fill="#ffe6e4" stroke="#f0c4c2" stroke-width="1"/>
+                    <ellipse cx="108" cy="80" rx="11" ry="8" fill="#ffe6e4" stroke="#f0c4c2" stroke-width="1"/>
+                  </svg>
+                  <div class="wish-speech-card">
+                    <span id="wish-text-3">Forever us!💖</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Requested closing note kept subtle and balanced -->
+              <p class="finale-note" id="finale-note">
+                Here's to 2027, Gayathri ❤️<br>
+                One year of us, countless memories ahead. With love, Derik.
+              </p>
+
+              <!-- Signature row with glowing pixel heart (click to replay) -->
+              <div class="finale-signature">
+                <span class="sig-name" id="sig-from">Derik</span>
+                <button type="button" class="sig-heart-btn" id="btn-replay" title="Replay from the beginning" aria-label="Replay our 2026 recap">
+                  <svg class="pixel-heart-svg mini-glow" id="finale-pixel-heart" viewBox="0 0 13 11" shape-rendering="crispEdges" aria-hidden="true"></svg>
+                </button>
+                <span class="sig-name" id="sig-to">Gayathri</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tiny discreet toast feedback (e.g., when preview assets load) -->
+          <div class="phone-toast" id="phone-toast" role="status" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Discreet desktop-only asset preview button (outside the phone frame so the phone UI stays pure) -->
+    <button type="button" class="customize-fab" id="customize-fab" aria-label="Preview your own photos, letter, or music">
+      <span>Customize</span>
+    </button>
+  </main>
+
+  <!-- Minimal Modal to Preview Uploaded Assets Directly in Browser -->
+  <div class="custom-modal-backdrop" id="custom-modal" hidden role="dialog" aria-modal="true" aria-labelledby="custom-modal-title">
+    <div class="custom-modal">
+      <div class="custom-modal-head">
+        <h2 id="custom-modal-title">Preview Your Assets</h2>
+        <button type="button" class="custom-modal-close" id="custom-modal-close" aria-label="Close">×</button>
+      </div>
+      <p class="custom-modal-desc">
+        Test your photos, letter, and music right now. To keep them permanently when sharing, place the files inside the <code>assets/</code> folder (see <code>README.md</code>).
+      </p>
+
+      <div class="custom-field-group">
+        <label>Polaroid Photo 1 <input type="file" accept="image/*" data-upload="photo-1"></label>
+        <label>Polaroid Photo 2 <input type="file" accept="image/*" data-upload="photo-2"></label>
+        <label>Polaroid Photo 3 <input type="file" accept="image/*" data-upload="photo-3"></label>
+        <label>Camera Roll Photo 1 (optional) <input type="file" accept="image/*" data-upload="cam-1"></label>
+        <label>Camera Roll Photo 2 (optional) <input type="file" accept="image/*" data-upload="cam-2"></label>
+        <label>Camera Roll Photo 3 (optional) <input type="file" accept="image/*" data-upload="cam-3"></label>
+        <label>Song Album Cover (optional) <input type="file" accept="image/*" data-upload="cover"></label>
+        <label>Background Music (MP3) <input type="file" accept="audio/*" data-upload="bg-music"></label>
+        <label>Our Special Song (MP3) <input type="file" accept="audio/*" data-upload="our-song"></label>
+        <label>Love Letter Text File (.txt) <input type="file" accept=".txt,text/plain" data-upload="letter"></label>
+      </div>
+
+      <div class="custom-modal-actions">
+        <button type="button" class="custom-done-btn" id="custom-done-btn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

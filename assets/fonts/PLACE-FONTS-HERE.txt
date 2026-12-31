@@ -1,0 +1,6 @@
+Optional offline fonts folder.
+If you want the website to use custom fonts with zero internet connection:
+1. Place .woff2 or .ttf files here (e.g., CormorantGaramond-Regular.woff2, Caveat-Regular.woff2).
+2. Uncomment the @font-face rules at the top of ../../style.css.
+
+Without local font files, the website loads Google Fonts when online and falls back gracefully to elegant built-in serif and handwritten fonts offline.

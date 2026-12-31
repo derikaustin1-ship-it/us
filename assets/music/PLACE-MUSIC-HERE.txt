@@ -1,0 +1,12 @@
+MUSIC ASSETS — Gayathri & Derik 2026 Recap
+==========================================
+
+Place your audio files here:
+
+  bg-music.mp3   -> Soft background music controlled by the bottom circular play/pause button
+  our-song.mp3   -> Special song played inside Screen 4 ("Our song of 2026")
+
+Notes:
+- Audio NEVER autoplays before the user interacts (clicks Start or Play).
+- You can also set a YouTube video ID in CONFIG.song.youtubeId inside script.js if you prefer embedding a YouTube video in Screen 4.
+- Supported formats: .mp3, .m4a, .ogg, .wav (update paths in script.js if using a different extension).
